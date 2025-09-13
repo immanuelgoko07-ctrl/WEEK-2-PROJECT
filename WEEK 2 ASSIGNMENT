@@ -1,0 +1,87 @@
+import requests
+from bs4 import BeautifulSoup
+import pandas as pd
+from tabulate import tabulate
+import matplotlib.pyplot as plt
+from datetime import datetime
+
+# -------------------------------
+# 1. Scraping function
+# -------------------------------
+def scrape_books(url="https://books.toscrape.com/"):
+    try:
+        response = requests.get(url, timeout=10)
+        response.raise_for_status()  # raise error if request fails
+    except requests.exceptions.RequestException as e:
+        print("Error fetching data:", e)
+        return []
+
+    soup = BeautifulSoup(response.text, "html.parser")
+    books = soup.find_all("article", class_="product_pod")
+
+    data = []
+    for book in books[:10]:  # take first 10 products
+        title = book.h3.a["title"]
+        price_text = book.find("p", class_="price_color").text
+        price = float(price_text.replace("£", "").strip())  # original in GBP
+        data.append({"Title": title, "Price_GBP": price})
+
+    return data
+
+# -------------------------------
+# 2. Currency conversion
+# -------------------------------
+def convert_currency(price_gbp, rate=165.0):
+    """
+    Convert GBP → KES using mock rate.
+    Default rate: 1 GBP = 165 KES
+    """
+    return round(price_gbp * rate, 2)
+
+# -------------------------------
+# 3. Save and display
+# -------------------------------
+def save_and_display(data):
+    # Add converted price
+    for item in data:
+        item["Price_KES"] = convert_currency(item["Price_GBP"])
+
+    # Add timestamp
+    timestamp = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+    for item in data:
+        item["Timestamp"] = timestamp
+
+    # Convert to DataFrame
+    df = pd.DataFrame(data)
+
+    # Save to CSV
+    df.to_csv("books_prices.csv", index=False)
+
+    # Display as table
+    print("\nScraped and Converted Prices:\n")
+    print(tabulate(df, headers="keys", tablefmt="pretty"))
+
+    return df
+
+# -------------------------------
+# 4. Plot prices
+# -------------------------------
+def plot_prices(df):
+    plt.figure(figsize=(10, 5))
+    plt.bar(df["Title"], df["Price_GBP"], label="Price in GBP", alpha=0.7)
+    plt.bar(df["Title"], df["Price_KES"], label="Price in KES", alpha=0.7)
+    plt.xticks(rotation=75, ha="right")
+    plt.ylabel("Price")
+    plt.title("Book Prices: GBP vs KES")
+    plt.legend()
+    plt.tight_layout()
+    plt.show()
+
+# -------------------------------
+# MAIN SCRIPT
+# -------------------------------
+if __name__ == "__main__":
+    books_data = scrape_books()
+    if books_data:
+        df = save_and_display(books_data)
+        plot_prices(df)

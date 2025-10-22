@@ -1,0 +1,192 @@
+🌍 GLOBAL HIV DATA VISUALIZATION AND GEOGRAPHICAL MAPPING (2000–2024)
+1. Cover Page
+
+Title: Global HIV Data Visualization and Geographical Mapping (2000–2024)
+Author: Immanuel King’e Goko
+Institution: [Insert Institution Name]
+Course: Data Science / PyData Project
+Date: October 2025
+
+2. Abstract
+
+The global response to HIV/AIDS has evolved remarkably in the last two decades.
+This project uses UNAIDS global epidemiological data (2000–2024) to analyze the trends, patterns, and geographical distribution of HIV worldwide.
+
+Using Python’s data analysis ecosystem — Pandas, Matplotlib, Seaborn, Plotly, and GeoPandas — the project converts raw data into compelling visual narratives.
+The study reveals significant progress:
+
+A steady rise in people living with HIV (27.9M → 40.8M),
+
+A sharp decline in new infections (2.9M → 1.3M), and
+
+A dramatic reduction in AIDS-related deaths (1.8M → 0.63M).
+
+Interactive and static maps illustrate how HIV remains concentrated in specific regions, especially Eastern and Southern Africa, though other regions show encouraging declines.
+The findings demonstrate the power of data visualization and geographical mapping in understanding global health challenges and directing interventions where they are most needed.
+
+3. Introduction
+
+Human Immunodeficiency Virus (HIV) remains one of the world’s most studied pandemics due to its extensive social and economic implications.
+Over the last two decades, global cooperation has led to widespread progress in prevention, treatment, and awareness.
+
+However, the epidemic’s distribution remains uneven.
+While some regions have achieved massive declines in new infections, others still carry a heavy burden of disease.
+
+This project, titled “Global HIV Data Visualization and Mapping (2000–2024)”, aims to explore the temporal and geographical patterns of HIV using real-world data.
+The analysis provides visual and statistical insights into global progress and identifies remaining gaps in control and prevention efforts.
+
+4. Objectives of the Study
+
+The key objectives of this PyData project are to:
+
+Analyze trends in HIV infections, AIDS-related deaths, and treatment access from 2000–2024.
+
+Visualize comparisons between adult and child infection rates.
+
+Examine the relationship between antiretroviral therapy (ART) coverage and HIV mortality.
+
+Evaluate global and regional funding trends related to HIV response.
+
+Map the geographical distribution of people living with HIV across continents and regions.
+
+Demonstrate the use of Python tools for data visualization and geographical analysis.
+
+5. Data and Methodology
+5.1 Data Source
+
+The data was extracted from the UNAIDS Global HIV Data (2025).
+It includes epidemiological estimates covering the years 2000, 2005, 2010, 2020, and 2024.
+
+Variables analyzed include:
+
+People living with HIV (millions)
+
+New HIV infections (millions)
+
+AIDS-related deaths (millions)
+
+Adult and child infection rates
+
+People receiving ART (millions)
+
+Resource availability (USD billions)
+
+5.2 Tools and Libraries
+
+The project utilized:
+
+Pandas for data manipulation
+
+Matplotlib & Seaborn for plotting trends
+
+Plotly for interactive visualization
+
+GeoPandas for static world mapping
+
+5.3 Analytical Approach
+
+Data were cleaned and organized into DataFrames.
+Time-series and comparative analyses were conducted to visualize trends, while correlation analysis examined relationships between variables (e.g., ART access vs. mortality).
+Geographical mapping was performed to highlight regional differences.
+
+6. Findings and Analysis
+6.1 Global Trends (2000–2024)
+
+A line graph depicting global trends shows:
+
+People Living with HIV: Rising steadily from 27.9M in 2000 to 40.8M in 2024.
+
+New Infections: Declined from 2.9M to 1.3M, indicating improved prevention.
+
+AIDS-Related Deaths: Decreased from 1.8M to 0.63M, showing progress in treatment.
+
+(Graph: Global HIV Trends, 2000–2024)
+
+6.2 Adult vs. Child Infections
+
+Adults (15+) consistently account for the majority of new infections.
+Children (0–14) have seen the most dramatic improvement, dropping from 560,000 in 2000 to 120,000 in 2024.
+This reflects effective mother-to-child transmission prevention programs.
+
+(Graph: Adults vs. Children Infections, 2000–2024)
+
+6.3 ART Access and Funding
+
+Access to antiretroviral therapy (ART) has grown exponentially — from 370,000 in 2000 to 31.6 million in 2024.
+During the same period, global HIV funding increased from US$ 5.1 billion to US$ 18.7 billion, although recent years show a slight funding decline despite rising treatment coverage.
+
+(Graph: ART Access and Resource Trends)
+
+6.4 Correlation Analysis
+
+A correlation matrix reveals a strong negative correlation between ART access and AIDS-related deaths (r ≈ –0.92), confirming that treatment expansion significantly reduces mortality.
+
+(Heatmap: Correlation Matrix of HIV Indicators)
+
+7. Geographical Distribution and Mapping
+7.1 Regional Overview (2024)
+
+Regional data show clear disparities:
+
+Eastern & Southern Africa: 21.1M people living with HIV — the highest globally.
+
+Western & Central Africa: 5.2M.
+
+Asia-Pacific: 6.9M.
+
+Western & Central Europe/North America: 2.4M.
+
+(Bar Chart: Regional HIV Overview, 2024)
+
+7.2 Static Geographical Map (GeoPandas)
+
+A choropleth map shades continents based on HIV prevalence.
+Dark red tones dominate Africa, while Asia and Latin America display moderate levels.
+This visualization effectively communicates the epidemic’s geographical burden.
+
+(Map: Static Geographical Distribution of HIV, 2024)
+
+7.3 Interactive World Map (Plotly)
+
+An interactive world map allows users to hover over countries to view HIV prevalence.
+This interactivity enhances comprehension of global patterns, showing high concentration in South Africa, Nigeria, and India, moderate levels in Russia and Brazil, and lower prevalence in Western Europe and North America.
+
+(Map: Interactive Global HIV Distribution)
+
+8. Discussion of Results
+
+The data and visuals collectively indicate strong global progress.
+New infections and deaths are decreasing, while access to treatment has expanded dramatically.
+However, the burden remains regionally unequal, with Africa still accounting for more than half of all global cases.
+
+Funding fluctuations may pose future challenges, as sustaining ART coverage requires consistent resource allocation.
+Continued investment in prevention, education, and equitable treatment remains vital.
+
+9. Policy Implications and Recommendations
+
+Sustain Global Funding: Maintain financial commitments to prevent treatment interruption.
+
+Target High-Burden Regions: Focus preventive and testing services in Africa and Asia.
+
+Enhance Maternal Programs: Continue reducing pediatric infections through prenatal care.
+
+Leverage Data Technology: Expand use of data science and mapping for real-time monitoring.
+
+Promote Global Partnerships: Encourage cross-regional learning and technology sharing.
+
+10. Conclusion and References
+10.1 Conclusion
+
+This PyData project demonstrates how data visualization and geographical analysis can simplify complex epidemiological patterns.
+From 2000 to 2024, global HIV efforts have yielded measurable progress in reducing infections and deaths.
+Geospatial maps emphasize both achievements and remaining inequalities.
+
+The integration of Python analytics and mapping not only enhances understanding but also supports data-driven decision-making for global health initiatives.
+
+10.2 References
+
+UNAIDS (2025). Global HIV & AIDS Statistics – 2025 Fact Sheet.
+
+World Health Organization (WHO) Global Health Observatory.
+
+Python Data Science Libraries: Pandas, Matplotlib, Seaborn, Plotly, GeoPandas Documentation.

@@ -1,0 +1,203 @@
+https://hashnode.com/docs/68f9e3256cdf596a88348327/guide/68f9e326fe824c2c8f4863e2/version/68f9e326fe824c2c8f4863e3/page/68f9e3a734ce8185e309bc21
+
+
+# 🌍 Mapping Hope: A Global HIV Data Story Through Python (2000–2024)
+
+> “Behind every color on this world map lies a story of progress, resilience, and hope.”
+
+---
+
+## 🧭 Introduction
+
+HIV has shaped humanity’s social, health, and economic systems for over four decades.
+Yet, the past two decades have seen incredible progress — fewer infections, fewer deaths, and wider access to treatment.
+
+In this PyData project, I visualized **UNAIDS Global HIV Data (2000–2024)** using **Python**, to show how the world has changed — and how data can tell a story of global cooperation.
+
+---
+
+## 💻 Tools Used
+
+| Library        | Purpose                             |
+| -------------- | ----------------------------------- |
+| **Pandas**     | Data handling and cleaning          |
+| **Matplotlib** | Line and bar plots                  |
+| **Seaborn**    | Correlation and trend visualization |
+| **Plotly**     | Interactive world maps              |
+| **GeoPandas**  | Static geographical mapping         |
+
+---
+
+## 🧩 Dataset Overview
+
+The dataset was derived from **UNAIDS 2025 Global HIV Estimates**, covering the years 2000, 2005, 2010, 2020, and 2024.
+It includes:
+
+* People living with HIV (millions)
+* New infections and AIDS-related deaths
+* Adults vs. children infections
+* People on antiretroviral therapy (ART)
+* Global resource availability (USD billions)
+
+---
+
+## 📈 Trend Analysis (2000–2024)
+
+The following Python code visualizes the overall HIV trends:
+
+```python
+plt.figure(figsize=(10,6))
+plt.plot(df['Year'], df['People_living_with_HIV_millions'], marker='o', label='People Living with HIV')
+plt.plot(df['Year'], df['New_HIV_Infections_millions'], marker='o', label='New HIV Infections')
+plt.plot(df['Year'], df['AIDS_related_deaths_millions'], marker='o', label='AIDS-related Deaths')
+plt.title('Global HIV Trends (2000–2024)')
+plt.xlabel('Year')
+plt.ylabel('Millions of People')
+plt.legend()
+plt.show()
+```
+
+✅ **Findings:**
+
+* People living with HIV increased from **27.9M → 40.8M**
+* New infections dropped from **2.9M → 1.3M**
+* AIDS-related deaths declined from **1.8M → 0.63M**
+
+The trend shows progress, not failure — people are living longer and healthier lives thanks to expanded treatment access.
+
+---
+
+## 👩‍🧒 Adults vs. Children Infections
+
+Children’s infections (0–14) fell from **560,000 → 120,000**, while adult infections (15+) also declined.
+This reflects strong prevention programs for **mother-to-child transmission**.
+
+*(Graph: Adults vs. Children New Infections)*
+
+---
+
+## 💊 ART Access and Global Funding
+
+Access to **antiretroviral therapy (ART)** skyrocketed from **370,000 in 2000** to **31.6 million in 2024**.
+Funding rose to **US$ 18.7 billion**, showing unprecedented global effort.
+
+```python
+fig, ax1 = plt.subplots(figsize=(10,6))
+ax1.plot(df['Year'], df['People_on_ART_millions'], marker='o', color='teal', label='People on ART')
+ax2 = ax1.twinx()
+ax2.plot(df['Year'], df['Resources_USD_billions'], marker='o', color='red', label='Funding (USD Billions)')
+plt.title('ART Access and Global Funding (2000–2024)')
+plt.show()
+```
+
+---
+
+## 🌐 Geographical Mapping of HIV (2024)
+
+To understand where the epidemic still hits hardest, I created **two types of maps**:
+
+### 1. 🗺️ Static Map (GeoPandas)
+
+```python
+world = gpd.read_file(gpd.datasets.get_path('naturalearth_lowres'))
+merged = world.merge(regional_df, on='Region', how='left')
+
+plt.figure(figsize=(14,8))
+merged.plot(column='People_living_with_HIV',
+            cmap='Reds', legend=True,
+            legend_kwds={'label': "People Living with HIV (millions)"})
+plt.title('Geographical Distribution of People Living with HIV (2024)')
+plt.axis('off')
+plt.show()
+```
+
+Darker regions (especially **Eastern & Southern Africa**) indicate higher HIV prevalence.
+
+### 2. 🌍 Interactive Map (Plotly)
+
+```python
+fig = px.choropleth(
+    geo_df,
+    locations="Country",
+    locationmode="country names",
+    color="People_living_with_HIV_millions",
+    hover_name="Region",
+    color_continuous_scale="Reds",
+    title="Global HIV Distribution (2024)"
+)
+fig.show()
+```
+
+This map lets you **hover over countries** to see real-time data — an engaging way to understand global disparities.
+
+---
+
+## 🔍 Correlation Analysis
+
+Using a heatmap:
+
+* ART access is **negatively correlated** with AIDS deaths (r ≈ –0.92).
+* More treatment = fewer deaths.
+
+*(Heatmap: Correlation of HIV Variables)*
+
+---
+
+## 💡 Key Insights
+
+| Indicator              | 2000  | 2024  | Change  |
+| ---------------------- | ----- | ----- | ------- |
+| People Living with HIV | 27.9M | 40.8M | ↑ 46%   |
+| New HIV Infections     | 2.9M  | 1.3M  | ↓ 55%   |
+| AIDS-Related Deaths    | 1.8M  | 0.63M | ↓ 65%   |
+| People on ART          | 0.37M | 31.6M | ↑ 8400% |
+
+**Interpretation:**
+The world has made incredible progress, though Africa still bears a disproportionate burden.
+
+---
+
+## 🧠 Lessons from Data
+
+* **Progress is real:** Prevention and treatment save millions.
+* **Equity matters:** Access to ART remains uneven.
+* **Data empowers action:** Mapping reveals where the fight must intensify.
+
+---
+
+## ❤️ The Human Story Behind the Map
+
+> “This map isn’t just a visualization — it’s a mirror of global compassion.
+> Each pixel represents a person, a story, and a collective step toward ending HIV.”
+
+---
+
+## 🚀 Next Steps
+
+* Integrate live UNAIDS/WHO APIs for real-time tracking.
+* Use machine learning to predict future infection trends.
+* Build a public **dashboard** for health policy insights.
+
+---
+
+## 🏁 Conclusion
+
+From 2000 to 2024, the world transformed its fight against HIV.
+Thanks to data, awareness, and technology, what was once a global crisis has become a shared success story.
+But the journey isn’t over — the data reminds us to **keep fighting smarter, not just harder**.
+
+---
+
+## 🧾 References
+
+* UNAIDS (2025). *Global HIV & AIDS Statistics – 2025 Fact Sheet.*
+* WHO Global Health Observatory (2024).
+* Python Libraries: *Pandas, Matplotlib, Seaborn, Plotly, GeoPandas.*
+
+---
+
+## ✍️ Author
+
+**Immanuel King’e Goko**
+Data Analyst | Python Developer | Research Enthusiast
+🌐 *"Turning data into stories that inspire global change."*
